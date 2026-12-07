@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUNAT Conecta — Prototipo UX/UI (IHC)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav class="segment-switcher" aria-label="Selector de interfaces por segmento">
+    <div class="brand-tag">SUNAT Conecta <span>| Prototipo IHC (60-30-10)</span></div>
+    <div class="switcher-buttons">
+      <button class="switcher-btn active" onclick="switchScreen('screen1', this)">1. Independiente (Rápido)</button>
+      <button class="switcher-btn" onclick="switchScreen('screen2', this)">2. Emprendedor (Guía)</button>
+      <button class="switcher-btn" onclick="switchScreen('screen3', this)">3. Peq. Empresario (Control)</button>
+    </div>
+  </nav>
+
+  <main class="app-wrapper">
+
+    <section id="screen1" class="screen-frame active" aria-label="Interfaz Segmento 1">
+      <div class="ihc-badge-bar">
+        <strong>Principios IHC:</strong> Divulgación progresiva • Visibilidad del estado del sistema • Bajo esfuerzo cognitivo.
+      </div>
+
+      <header class="app-header">
+        <div class="header-top">
+          <div class="header-title">☰ SUNAT Conecta</div>
+          <span class="header-pill" id="saveStatus1">● Borrador: OK</span>
+        </div>
+      </header>
+
+      <div class="screen-body">
+        <div class="greeting-row">
+          <h2>Hola, Lucía</h2>
+          <span class="mode-tag">⚡ Modo Rápido / Móvil</span>
+        </div>
+
+        <!-- Tarjeta de urgencia inmediata -->
+        <article class="card card-urgent">
+          <span class="urgent-label">⚠ Atención inmediata</span>
+          <div class="card-title">Vence hoy: Declaración y pago mensual</div>
+          <div class="amount-row">
+            <div>
+              <small class="label-muted">Monto estimado</small>
+              <span class="amount-value">S/ 240.00</span>
+            </div>
+            <span class="deadline-text">Vence: 23:59 h</span>
+          </div>
+          <p class="consequence-note">
+            <strong>Impacto:</strong> Presentar fuera de plazo genera multa e interés diario.
+          </p>
+          <button class="btn-primary" onclick="irARevisionRapida()">
+            Revisar y pagar en 1 paso →
+          </button>
+        </article>
+
+        <!-- Divulgación progresiva: obligaciones secundarias colapsadas -->
+        <article class="card">
+          <div class="card-title card-title-secondary">
+            Próximas obligaciones (Ocultas para evitar saturación)
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc1')">
+              <span>Recibos por honorarios emitidos este mes (4)</span>
+              <span>Ver detalle ▾</span>
+            </button>
+            <div id="acc1" class="accordion-content">
+              Total acumulado: <strong>S/ 3,000.00</strong>. Retención aplicada: S/ 240.00. No requiere acción adicional hoy.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc2')">
+              <span>Próximo vencimiento programado: 15 del próximo mes</span>
+              <span>Ver detalle ▾</span>
+            </button>
+            <div id="acc2" class="accordion-content">
+              Declaración mensual correspondiente al periodo siguiente. Recibirás alerta 3 días antes.
+            </div>
+          </div>
+        </article>
+
+        <!-- Interfaz emergente / Asistente IA oficial -->
+        <aside class="ai-assistant-box" aria-label="Asistente IA Tributario">
+          <div class="ai-header">
+            <span class="ai-tag">✦ IA Asistente Oficial</span>
+            <small class="ai-source">Fuente verificada SUNAT</small>
+          </div>
+          <div class="ai-chips">
+            <button class="ai-chip" onclick="responderIA1('mora')">¿Qué significa "mora"?</button>
+            <button class="ai-chip" onclick="responderIA1('retencion')">¿Por qué pago S/ 240?</button>
+          </div>
+          <div class="ai-response" id="iaOutput1">
+            Toca una pregunta frecuente para obtener una explicación clara sin salir de esta pantalla.
+          </div>
+        </aside>
+
+        <!-- Resiliencia offline -->
+        <div class="autosave-bar">
+          <span>☁ Guardado automático activo (soporte ante cortes de red)</span>
+          <span>Hace 5 s</span>
+        </div>
+      </div>
+
+      <!-- Barra inferior táctil -->
+      <footer class="bottom-nav">
+        <button class="nav-item active"><span>🏠</span>Inicio</button>
+        <button class="nav-item" onclick="alert('Acceso directo: Emisión rápida de Recibo por Honorarios en 2 pasos.')"><span>🧾</span>Emitir</button>
+        <button class="nav-item" onclick="switchScreen('screen3', document.querySelectorAll('.switcher-btn')[2])"><span>📋</span>Revisar</button>
+        <button class="nav-item" onclick="mostrarPrivacidadModal()"><span>🔒</span>Privacidad</button>
+      </footer>
+    </section>
+
+
+
+    <section id="screen2" class="screen-frame" aria-label="Interfaz Segmento 2">
+      <div class="ihc-badge-bar">
+        <strong>Principios IHC:</strong> Prevención de errores (Pre-check) • Coincidencia con el mundo real • Control y libertad.
+      </div>
+
+      <header class="app-header">
+        <div class="header-top">
+          <button class="header-btn-ghost" onclick="switchScreen('screen1', document.querySelectorAll('.switcher-btn')[0])">← Inicio</button>
+          <div class="header-title">Formalizar mi negocio</div>
+          <button class="header-btn-ghost" onclick="toggleAccordion('glosarioExtra')">Ayuda (?)</button>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Paso 2 de 4: Revisión previa de requisitos</span>
+            <span id="progressPercent">50% completado</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar2"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-body">
+        <!-- Orientador de régimen e impacto económico -->
+        <article class="card">
+          <div class="regime-header">
+            <div>
+              <small class="regime-sub">Tu actividad: Comercio minorista en local</small>
+              <div class="card-title regime-title">
+                Régimen sugerido: Nuevo RUS (Categoría 1)
+              </div>
+            </div>
+            <button class="btn-secondary" onclick="simularImpactoRegimen()">Simular impacto</button>
+          </div>
+
+          <div id="simuladorBox2" class="accordion-content simulator-box">
+            <strong>Simulación previa (sin compromiso):</strong><br>
+            • Si vendes hasta <strong>S/ 5,000 al mes</strong>, pagas cuota fija de <strong>S/ 20.00</strong>.<br>
+            • No llevas libros contables complejos y emites boletas de venta.
+          </div>
+        </article>
+
+        <!-- Pre-flight Check de requisitos -->
+        <article class="card">
+          <div class="card-title">Pre-check de requisitos (Evita trámites a medias)</div>
+          <p class="card-intro">
+            Verificamos qué datos ya tenemos para que no interrumpas tu registro:
+          </p>
+
+          <div class="checklist-item">
+            <span class="status-icon-ok">✓</span>
+            <div><strong>DNI vigente y datos personales</strong><br><small class="sub-detail">Validado automáticamente con RENIEC</small></div>
+          </div>
+
+          <div class="checklist-item">
+            <span id="iconDir" class="status-icon-warn">!</span>
+            <div><strong>Dirección del local comercial</strong><br><small id="statusDirText" class="warn-detail">Falta completar abajo para continuar</small></div>
+          </div>
+
+          <div class="checklist-item">
+            <span class="status-icon-ok">✓</span>
+            <div><strong>Actividad económica principal</strong><br><small class="sub-detail">Venta al por menor en comercio</small></div>
+          </div>
+
+          <!-- Campo de entrada con ayuda contextual -->
+          <div class="form-group">
+            <label for="inputDireccion">Dirección donde funciona tu local:</label>
+            <input
+              type="text"
+              id="inputDireccion"
+              class="form-input"
+              placeholder="Ej. Av. Los Próceres 450, Lima"
+              oninput="validarDireccionPaso2()"
+            />
+          </div>
+
+          <!-- Glosario contextual integrado -->
+          <div class="contextual-glossary">
+            <strong>ℹ ¿Qué es "domicilio fiscal"?</strong> Es la dirección real donde funciona tu negocio o donde SUNAT te enviará avisos importantes.
+            <div id="glosarioExtra" class="accordion-content glossary-extra">
+              <strong>Consejo práctico:</strong> Si atiendes en un puesto o tienda alquilada, coloca esa misma dirección para evitar observaciones.
+            </div>
+          </div>
+        </article>
+
+        <!-- Botones de control y avance -->
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="guardarBorradorPaso2()">Guardar y salir</button>
+          <button class="btn-primary" id="btnContinuar2" disabled onclick="avanzarPaso2()">
+            Continuar al Paso 3 →
+          </button>
+        </div>
+
+        <div id="feedbackPaso2" class="feedback-banner"></div>
+      </div>
+    </section>
+
+
+
+    <section id="screen3" class="screen-frame" aria-label="Interfaz Segmento 3">
+      <div class="ihc-badge-bar">
+        <strong>Principios IHC:</strong> Control y libertad del usuario • Prevención de doble clic • Transparencia de datos.
+      </div>
+
+      <header class="app-header">
+        <div class="header-top">
+          <button class="header-btn-ghost" onclick="switchScreen('screen1', document.querySelectorAll('.switcher-btn')[0])">← Volver</button>
+          <div class="header-title">Revisión final antes de enviar</div>
+          <button class="header-btn-ghost" onclick="mostrarPrivacidadModal()">🔒 Seguridad</button>
+        </div>
+      </header>
+
+      <div class="screen-body">
+        <article class="card">
+          <div class="card-title">Resumen auditado (Nada se envía sin tu autorización)</div>
+          <p class="card-intro">
+            La IA prellenó estos montos con tus comprobantes. Puedes editar cualquier fila libremente:
+          </p>
+
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Monto (S/)</th>
+                <th>Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ingresos del mes</td>
+                <td><strong id="valIngresos">4,500.00</strong></td>
+                <td><button class="btn-edit-mini" onclick="editarMonto('ingresos')">Editar</button></td>
+              </tr>
+              <tr>
+                <td>Deducciones / Compras</td>
+                <td><strong id="valDeducciones">600.00</strong></td>
+                <td><button class="btn-edit-mini" onclick="editarMonto('deducciones')">Editar</button></td>
+              </tr>
+              <tr class="total-row">
+                <td>Total estimado a declarar</td>
+                <td colspan="2" id="valTotal">S/ 390.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Transparencia del prellenado IA -->
+          <div class="accordion-item audit-accordion">
+            <button class="accordion-trigger" onclick="toggleAccordion('iaAuditBox')">
+              <span>✦ ¿Cómo calculó la IA estos montos? (Ver origen)</span>
+              <span>Mostrar ▾</span>
+            </button>
+            <div id="iaAuditBox" class="accordion-content">
+              Cálculo basado en <strong>12 comprobantes electrónicos emitidos</strong> y <strong>3 facturas de compra</strong> registradas en tu RUC. Tú conservas la decisión final y puedes modificar cualquier cifra.
+            </div>
+          </div>
+        </article>
+
+        <!-- Impacto económico y privacidad explícita -->
+        <div class="privacy-box">
+          <strong>Consecuencia económica y privacidad:</strong><br>
+          • Presentar hoy mantiene tu historial limpio sin intereses.<br>
+          • Tus datos viajan cifrados y solo se usan para esta declaración oficial.
+        </div>
+
+        <!-- Casilla de autorización consciente -->
+        <label class="consent-check">
+          <input type="checkbox" id="checkAutorizo" onchange="toggleBotonEnviar()" />
+          <span>He revisado mis datos, comprendo el monto y autorizo manualmente este envío.</span>
+        </label>
+
+        <!-- Botón con bloqueo anti doble clic -->
+        <button class="btn-primary" id="btnEnviarFinal" disabled onclick="enviarDeclaracionSegura()">
+          Confirmar y enviar declaración
+        </button>
+
+        <!-- Confirmación inequívoca (Evita clics repetidos por incertidumbre) -->
+        <div id="constanciaFinal" class="feedback-banner" role="status" aria-live="polite">
+          <div class="success-title">
+            ✓ ¡Declaración enviada correctamente!
+          </div>
+          <p class="success-meta">
+            <strong>N° de Operación:</strong> 008492-2026 &nbsp;|&nbsp; <strong>Estado:</strong> Registrado sin errores
+          </p>
+          <button class="btn-secondary btn-full" onclick="alert('Descargando Constancia Oficial PDF (SUNAT_Conecta_008492.pdf)...')">
+            ⬇ Descargar constancia oficial
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
